@@ -11,6 +11,16 @@ metadata:
 
 Production Unity C# engineering covering zero-allocation `Update`/`FixedUpdate` loops, `ObjectPool<T>` lifecycle management, `RaycastNonAlloc` spatial queries, and GC-spike elimination.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-unity.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/unity/scripts/check-unity.mjs --json || node "$HOME/.agents/skills/unity/scripts/check-unity.mjs" --json || node "%USERPROFILE%/.agents/skills/unity/scripts/check-unity.mjs" --json || node .claude/skills/unity/scripts/check-unity.mjs --json || node .cursor/skills/unity/scripts/check-unity.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/unity/scripts/check-unity.mjs`, `.claude/skills/unity/scripts/check-unity.mjs`, `.cursor/skills/unity/scripts/check-unity.mjs` and global `-g` installs at `~/.agents/skills/unity/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Separating deterministic `FixedUpdate` physics integration from interpolated visual rendering in Unity 6
 - Structuring decoupled `ScriptableObject` configs and cached component references without `FindObjectOfType`
 - Profiling Unity CPU main-thread, draw-call batching, and managed heap allocations per frame
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-unity.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/unity/scripts/check-unity.mjs --json || node .claude/skills/unity/scripts/check-unity.mjs --json || node .cursor/skills/unity/scripts/check-unity.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/unity/scripts/check-unity.mjs`, `.claude/skills/unity/scripts/check-unity.mjs`, or `.cursor/skills/unity/scripts/check-unity.mjs`.)*
 
 ## Architecture & Implementation Rules
 

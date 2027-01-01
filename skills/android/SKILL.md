@@ -11,6 +11,16 @@ metadata:
 
 Production Android engineering using Jetpack Compose, lifecycle-aware `StateFlow` collection, `SavedStateHandle` process-death restoration, and skippable immutable UI state modeling.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-android.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/android/scripts/check-android.mjs --json || node "$HOME/.agents/skills/android/scripts/check-android.mjs" --json || node "%USERPROFILE%/.agents/skills/android/scripts/check-android.mjs" --json || node .claude/skills/android/scripts/check-android.mjs --json || node .cursor/skills/android/scripts/check-android.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/android/scripts/check-android.mjs`, `.claude/skills/android/scripts/check-android.mjs`, `.cursor/skills/android/scripts/check-android.mjs` and global `-g` installs at `~/.agents/skills/android/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Eliminating Compose recomposition storms using `@Immutable` state classes and stable `LazyColumn` keys
 - Preventing background battery drain and memory leaks with `collectAsStateWithLifecycle()` and `WhileSubscribed`
 - Surviving Android configuration changes and OS process death via `SavedStateHandle`
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-android.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/android/scripts/check-android.mjs --json || node .claude/skills/android/scripts/check-android.mjs --json || node .cursor/skills/android/scripts/check-android.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/android/scripts/check-android.mjs`, `.claude/skills/android/scripts/check-android.mjs`, or `.cursor/skills/android/scripts/check-android.mjs`.)*
 
 ## Architecture & Implementation Rules
 

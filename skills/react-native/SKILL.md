@@ -11,6 +11,16 @@ metadata:
 
 Production React Native engineering for Fabric and Hermes covering UI-thread Reanimated worklets, FlashList cell recycling, JSI TurboModule boundaries, and zero-jank 120Hz scrolling.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-react-native.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/react-native/scripts/check-react-native.mjs --json || node "$HOME/.agents/skills/react-native/scripts/check-react-native.mjs" --json || node "%USERPROFILE%/.agents/skills/react-native/scripts/check-react-native.mjs" --json || node .claude/skills/react-native/scripts/check-react-native.mjs --json || node .cursor/skills/react-native/scripts/check-react-native.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/react-native/scripts/check-react-native.mjs`, `.claude/skills/react-native/scripts/check-react-native.mjs`, `.cursor/skills/react-native/scripts/check-react-native.mjs` and global `-g` installs at `~/.agents/skills/react-native/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Offloading gestures and scroll-driven header transitions to UI-thread Reanimated worklets
 - Eliminating blank-cell flashes in large lists via FlashList recycling and stable item types
 - Bridging native iOS/Android capabilities through typed JSI TurboModule specs
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-react-native.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/react-native/scripts/check-react-native.mjs --json || node .claude/skills/react-native/scripts/check-react-native.mjs --json || node .cursor/skills/react-native/scripts/check-react-native.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/react-native/scripts/check-react-native.mjs`, `.claude/skills/react-native/scripts/check-react-native.mjs`, or `.cursor/skills/react-native/scripts/check-react-native.mjs`.)*
 
 ## Architecture & Implementation Rules
 

@@ -11,6 +11,16 @@ metadata:
 
 Production Kotlin 2 engineering covering structured concurrency, cooperative cancellation preservation, sealed typed error hierarchies, and backpressured `Flow` streaming pipelines.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-kotlin.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/kotlin/scripts/check-kotlin.mjs --json || node "$HOME/.agents/skills/kotlin/scripts/check-kotlin.mjs" --json || node "%USERPROFILE%/.agents/skills/kotlin/scripts/check-kotlin.mjs" --json || node .claude/skills/kotlin/scripts/check-kotlin.mjs --json || node .cursor/skills/kotlin/scripts/check-kotlin.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/kotlin/scripts/check-kotlin.mjs`, `.claude/skills/kotlin/scripts/check-kotlin.mjs`, `.cursor/skills/kotlin/scripts/check-kotlin.mjs` and global `-g` installs at `~/.agents/skills/kotlin/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Eliminating swallowed `CancellationException` bugs in `runCatching` or generic `catch (Throwable)` blocks
 - Designing Kotlin Multiplatform or JVM domain layers with exhaustive `sealed interface` results and value classes
 - Managing producer-consumer backpressure across Kotlin `Flow` using `buffer`, `conflate`, and `flatMapMerge`
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-kotlin.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/kotlin/scripts/check-kotlin.mjs --json || node .claude/skills/kotlin/scripts/check-kotlin.mjs --json || node .cursor/skills/kotlin/scripts/check-kotlin.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/kotlin/scripts/check-kotlin.mjs`, `.claude/skills/kotlin/scripts/check-kotlin.mjs`, or `.cursor/skills/kotlin/scripts/check-kotlin.mjs`.)*
 
 ## Architecture & Implementation Rules
 

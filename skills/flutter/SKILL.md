@@ -11,6 +11,16 @@ metadata:
 
 Production Flutter 3 engineering covering Riverpod `AsyncNotifier` state management, `const` widget trees, `SliverList.builder` virtualization, and Impeller 120Hz frame pacing.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-flutter.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/flutter/scripts/check-flutter.mjs --json || node "$HOME/.agents/skills/flutter/scripts/check-flutter.mjs" --json || node "%USERPROFILE%/.agents/skills/flutter/scripts/check-flutter.mjs" --json || node .claude/skills/flutter/scripts/check-flutter.mjs --json || node .cursor/skills/flutter/scripts/check-flutter.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/flutter/scripts/check-flutter.mjs`, `.claude/skills/flutter/scripts/check-flutter.mjs`, `.cursor/skills/flutter/scripts/check-flutter.mjs` and global `-g` installs at `~/.agents/skills/flutter/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Eliminating UI jank and excessive widget rebuilds using `const` constructors, `ValueKey`, and `SliverList.builder`
 - Handling pagination, pull-to-refresh, and async cancellation safely across widget lifecycles
 - Optimizing Flutter Impeller rendering, image cache sizing, and platform-adaptive navigation
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-flutter.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/flutter/scripts/check-flutter.mjs --json || node .claude/skills/flutter/scripts/check-flutter.mjs --json || node .cursor/skills/flutter/scripts/check-flutter.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/flutter/scripts/check-flutter.mjs`, `.claude/skills/flutter/scripts/check-flutter.mjs`, or `.cursor/skills/flutter/scripts/check-flutter.mjs`.)*
 
 ## Architecture & Implementation Rules
 
