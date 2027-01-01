@@ -16,10 +16,10 @@ Production Godot 4.3 engineering using strictly typed GDScript 2, decoupled sign
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-godot.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/godot/scripts/check-godot.mjs --json || node "$HOME/.agents/skills/godot/scripts/check-godot.mjs" --json || node "%USERPROFILE%/.agents/skills/godot/scripts/check-godot.mjs" --json || node .claude/skills/godot/scripts/check-godot.mjs --json || node .cursor/skills/godot/scripts/check-godot.mjs --json
+node .agents/skills/godot/scripts/check-godot.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/godot/scripts/check-godot.mjs`, `.claude/skills/godot/scripts/check-godot.mjs`, `.cursor/skills/godot/scripts/check-godot.mjs` and global `-g` installs at `~/.agents/skills/godot/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/godot/scripts/check-godot.mjs --json` or `node .cursor/skills/godot/scripts/check-godot.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-godot.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

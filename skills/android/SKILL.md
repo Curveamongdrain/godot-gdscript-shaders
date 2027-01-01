@@ -16,10 +16,10 @@ Production Android engineering using Jetpack Compose, lifecycle-aware `StateFlow
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-android.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/android/scripts/check-android.mjs --json || node "$HOME/.agents/skills/android/scripts/check-android.mjs" --json || node "%USERPROFILE%/.agents/skills/android/scripts/check-android.mjs" --json || node .claude/skills/android/scripts/check-android.mjs --json || node .cursor/skills/android/scripts/check-android.mjs --json
+node .agents/skills/android/scripts/check-android.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/android/scripts/check-android.mjs`, `.claude/skills/android/scripts/check-android.mjs`, `.cursor/skills/android/scripts/check-android.mjs` and global `-g` installs at `~/.agents/skills/android/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/android/scripts/check-android.mjs --json` or `node .cursor/skills/android/scripts/check-android.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-android.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

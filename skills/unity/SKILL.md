@@ -16,10 +16,10 @@ Production Unity C# engineering covering zero-allocation `Update`/`FixedUpdate` 
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-unity.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/unity/scripts/check-unity.mjs --json || node "$HOME/.agents/skills/unity/scripts/check-unity.mjs" --json || node "%USERPROFILE%/.agents/skills/unity/scripts/check-unity.mjs" --json || node .claude/skills/unity/scripts/check-unity.mjs --json || node .cursor/skills/unity/scripts/check-unity.mjs --json
+node .agents/skills/unity/scripts/check-unity.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/unity/scripts/check-unity.mjs`, `.claude/skills/unity/scripts/check-unity.mjs`, `.cursor/skills/unity/scripts/check-unity.mjs` and global `-g` installs at `~/.agents/skills/unity/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/unity/scripts/check-unity.mjs --json` or `node .cursor/skills/unity/scripts/check-unity.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-unity.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

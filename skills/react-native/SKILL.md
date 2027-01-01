@@ -16,10 +16,10 @@ Production React Native engineering for Fabric and Hermes covering UI-thread Rea
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-react-native.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/react-native/scripts/check-react-native.mjs --json || node "$HOME/.agents/skills/react-native/scripts/check-react-native.mjs" --json || node "%USERPROFILE%/.agents/skills/react-native/scripts/check-react-native.mjs" --json || node .claude/skills/react-native/scripts/check-react-native.mjs --json || node .cursor/skills/react-native/scripts/check-react-native.mjs --json
+node .agents/skills/react-native/scripts/check-react-native.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/react-native/scripts/check-react-native.mjs`, `.claude/skills/react-native/scripts/check-react-native.mjs`, `.cursor/skills/react-native/scripts/check-react-native.mjs` and global `-g` installs at `~/.agents/skills/react-native/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/react-native/scripts/check-react-native.mjs --json` or `node .cursor/skills/react-native/scripts/check-react-native.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-react-native.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

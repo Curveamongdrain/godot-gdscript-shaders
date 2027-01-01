@@ -16,10 +16,10 @@ Production Kotlin 2 engineering covering structured concurrency, cooperative can
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-kotlin.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/kotlin/scripts/check-kotlin.mjs --json || node "$HOME/.agents/skills/kotlin/scripts/check-kotlin.mjs" --json || node "%USERPROFILE%/.agents/skills/kotlin/scripts/check-kotlin.mjs" --json || node .claude/skills/kotlin/scripts/check-kotlin.mjs --json || node .cursor/skills/kotlin/scripts/check-kotlin.mjs --json
+node .agents/skills/kotlin/scripts/check-kotlin.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/kotlin/scripts/check-kotlin.mjs`, `.claude/skills/kotlin/scripts/check-kotlin.mjs`, `.cursor/skills/kotlin/scripts/check-kotlin.mjs` and global `-g` installs at `~/.agents/skills/kotlin/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/kotlin/scripts/check-kotlin.mjs --json` or `node .cursor/skills/kotlin/scripts/check-kotlin.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-kotlin.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
