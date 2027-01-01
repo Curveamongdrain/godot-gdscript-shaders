@@ -4,7 +4,7 @@ description: "Production Godot 4.3 engineering using strictly typed GDScript 2, 
 license: MIT
 metadata:
   category: "Open-Source Game Engines"
-  version: "2.6.7"
+  version: "2.4.0"
 ---
 
 # Godot
@@ -19,6 +19,16 @@ Apply this skill when working on tasks involving:
 - Implementing responsive platformer and action mechanics with coyote time, jump buffering, and `move_and_slide()`
 - Decoupling Godot scene trees using 'call down, signal up' typed signals and `@export` dependency injection
 - Eliminating node-path coupling and runtime `Variant` lookups with `@onready` typed references
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-godot.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/godot/scripts/check-godot.mjs --json || node .claude/skills/godot/scripts/check-godot.mjs --json || node .cursor/skills/godot/scripts/check-godot.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/godot/scripts/check-godot.mjs`, `.claude/skills/godot/scripts/check-godot.mjs`, or `.cursor/skills/godot/scripts/check-godot.mjs`.)*
 
 ## Architecture & Implementation Rules
 

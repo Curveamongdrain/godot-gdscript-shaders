@@ -4,7 +4,7 @@ description: "Production Kotlin 2 engineering covering structured concurrency, c
 license: MIT
 metadata:
   category: "Multiplatform & JVM Languages"
-  version: "2.6.7"
+  version: "2.4.0"
 ---
 
 # Kotlin
@@ -19,6 +19,16 @@ Apply this skill when working on tasks involving:
 - Eliminating swallowed `CancellationException` bugs in `runCatching` or generic `catch (Throwable)` blocks
 - Designing Kotlin Multiplatform or JVM domain layers with exhaustive `sealed interface` results and value classes
 - Managing producer-consumer backpressure across Kotlin `Flow` using `buffer`, `conflate`, and `flatMapMerge`
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-kotlin.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/kotlin/scripts/check-kotlin.mjs --json || node .claude/skills/kotlin/scripts/check-kotlin.mjs --json || node .cursor/skills/kotlin/scripts/check-kotlin.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/kotlin/scripts/check-kotlin.mjs`, `.claude/skills/kotlin/scripts/check-kotlin.mjs`, or `.cursor/skills/kotlin/scripts/check-kotlin.mjs`.)*
 
 ## Architecture & Implementation Rules
 
