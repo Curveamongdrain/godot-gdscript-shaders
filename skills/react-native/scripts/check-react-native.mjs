@@ -4,6 +4,7 @@
 // Repository Baseline Suite: Curveamongdrain/godot-gdscript-shaders (edition 7d6694017e78)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "react-native";
 const SKILL_TITLE = "React Native";

@@ -4,6 +4,7 @@
 // Repository Baseline Suite: Curveamongdrain/godot-gdscript-shaders (edition 7523f1bc0e23)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "godot";
 const SKILL_TITLE = "Godot";

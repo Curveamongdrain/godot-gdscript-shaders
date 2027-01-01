@@ -4,6 +4,7 @@
 // Repository Baseline Suite: Curveamongdrain/godot-gdscript-shaders (edition b08fc10bf17f)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "mobile";
 const SKILL_TITLE = "Mobile";
