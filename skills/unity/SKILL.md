@@ -1,6 +1,6 @@
 ---
 name: unity
-description: "Production Unity C# engineering covering zero-allocation `Update`/`FixedUpdate` loops, `ObjectPool<T>` lifecycle management, `RaycastNonAlloc` spatial queries, and GC-spike elimination (run `node .agents/skills/unity/scripts/check-unity.mjs --json` first to inspect workspace baseline)"
+description: "Production Unity C# engineering covering zero-allocation `Update`/`FixedUpdate` loops, `ObjectPool<T>` lifecycle management, `RaycastNonAlloc` spatial queries, and GC-spike elimination."
 license: MIT
 metadata:
   category: "Real-Time 3D Game Engines"
@@ -11,15 +11,19 @@ metadata:
 
 Production Unity C# engineering covering zero-allocation `Update`/`FixedUpdate` loops, `ObjectPool<T>` lifecycle management, `RaycastNonAlloc` spatial queries, and GC-spike elimination.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-unity.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add Curveamongdrain/godot-gdscript-shaders@unity -y && node .agents/skills/unity/scripts/check-unity.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/unity/scripts/check-unity.mjs`, `.cursor/skills/unity/scripts/check-unity.mjs`, or `.claude/skills/unity/scripts/check-unity.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/unity/scripts/check-unity.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/unity/scripts/check-unity.mjs --json` or `node .cursor/skills/unity/scripts/check-unity.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-unity.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

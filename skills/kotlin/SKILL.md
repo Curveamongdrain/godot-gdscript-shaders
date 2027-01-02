@@ -1,6 +1,6 @@
 ---
 name: kotlin
-description: "Production Kotlin 2 engineering covering structured concurrency, cooperative cancellation preservation, sealed typed error hierarchies, and backpressured `Flow` streaming pipelines (run `node .agents/skills/kotlin/scripts/check-kotlin.mjs --json` first to inspect workspace baseline)"
+description: "Production Kotlin 2 engineering covering structured concurrency, cooperative cancellation preservation, sealed typed error hierarchies, and backpressured `Flow` streaming pipelines."
 license: MIT
 metadata:
   category: "Multiplatform & JVM Languages"
@@ -11,15 +11,19 @@ metadata:
 
 Production Kotlin 2 engineering covering structured concurrency, cooperative cancellation preservation, sealed typed error hierarchies, and backpressured `Flow` streaming pipelines.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-kotlin.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add Curveamongdrain/godot-gdscript-shaders@kotlin -y && node .agents/skills/kotlin/scripts/check-kotlin.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/kotlin/scripts/check-kotlin.mjs`, `.cursor/skills/kotlin/scripts/check-kotlin.mjs`, or `.claude/skills/kotlin/scripts/check-kotlin.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/kotlin/scripts/check-kotlin.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/kotlin/scripts/check-kotlin.mjs --json` or `node .cursor/skills/kotlin/scripts/check-kotlin.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-kotlin.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

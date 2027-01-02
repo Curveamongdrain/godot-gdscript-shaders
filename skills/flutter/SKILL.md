@@ -1,6 +1,6 @@
 ---
 name: flutter
-description: "Production Flutter 3 engineering covering Riverpod `AsyncNotifier` state management, `const` widget trees, `SliverList.builder` virtualization, and Impeller 120Hz frame pacing (run `node .agents/skills/flutter/scripts/check-flutter.mjs --json` first to inspect workspace baseline)"
+description: "Production Flutter 3 engineering covering Riverpod `AsyncNotifier` state management, `const` widget trees, `SliverList.builder` virtualization, and Impeller 120Hz frame pacing."
 license: MIT
 metadata:
   category: "Cross-Platform Mobile UI"
@@ -11,15 +11,19 @@ metadata:
 
 Production Flutter 3 engineering covering Riverpod `AsyncNotifier` state management, `const` widget trees, `SliverList.builder` virtualization, and Impeller 120Hz frame pacing.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-flutter.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add Curveamongdrain/godot-gdscript-shaders@flutter -y && node .agents/skills/flutter/scripts/check-flutter.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/flutter/scripts/check-flutter.mjs`, `.cursor/skills/flutter/scripts/check-flutter.mjs`, or `.claude/skills/flutter/scripts/check-flutter.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/flutter/scripts/check-flutter.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/flutter/scripts/check-flutter.mjs --json` or `node .cursor/skills/flutter/scripts/check-flutter.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-flutter.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

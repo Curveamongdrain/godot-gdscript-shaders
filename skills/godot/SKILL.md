@@ -1,6 +1,6 @@
 ---
 name: godot
-description: "Production Godot 4.3 engineering using strictly typed GDScript 2, decoupled signal architecture, deterministic `_physics_process` movement with coyote time and jump buffering, and clean scene composition (run `node .agents/skills/godot/scripts/check-godot.mjs --json` first to inspect workspace baseline)"
+description: "Production Godot 4.3 engineering using strictly typed GDScript 2, decoupled signal architecture, deterministic `_physics_process` movement with coyote time and jump buffering, and clean scene composition."
 license: MIT
 metadata:
   category: "Open-Source Game Engines"
@@ -11,15 +11,19 @@ metadata:
 
 Production Godot 4.3 engineering using strictly typed GDScript 2, decoupled signal architecture, deterministic `_physics_process` movement with coyote time and jump buffering, and clean scene composition.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-godot.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add Curveamongdrain/godot-gdscript-shaders@godot -y && node .agents/skills/godot/scripts/check-godot.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/godot/scripts/check-godot.mjs`, `.cursor/skills/godot/scripts/check-godot.mjs`, or `.claude/skills/godot/scripts/check-godot.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/godot/scripts/check-godot.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/godot/scripts/check-godot.mjs --json` or `node .cursor/skills/godot/scripts/check-godot.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-godot.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
