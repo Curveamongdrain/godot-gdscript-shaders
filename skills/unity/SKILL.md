@@ -1,6 +1,6 @@
 ---
 name: unity
-description: "Production Unity C# engineering covering zero-allocation `Update`/`FixedUpdate` loops, `ObjectPool<T>` lifecycle management, `RaycastNonAlloc` spatial queries, and GC-spike elimination."
+description: "Production Unity C# engineering covering zero-allocation `Update`/`FixedUpdate` loops, `ObjectPool<T>` lifecycle management, `RaycastNonAlloc` spatial queries, and GC-spike elimination (run `node .agents/skills/unity/scripts/check-unity.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Real-Time 3D Game Engines"

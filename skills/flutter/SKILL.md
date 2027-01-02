@@ -1,6 +1,6 @@
 ---
 name: flutter
-description: "Production Flutter 3 engineering covering Riverpod `AsyncNotifier` state management, `const` widget trees, `SliverList.builder` virtualization, and Impeller 120Hz frame pacing."
+description: "Production Flutter 3 engineering covering Riverpod `AsyncNotifier` state management, `const` widget trees, `SliverList.builder` virtualization, and Impeller 120Hz frame pacing (run `node .agents/skills/flutter/scripts/check-flutter.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Cross-Platform Mobile UI"

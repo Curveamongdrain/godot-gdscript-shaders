@@ -1,6 +1,6 @@
 ---
 name: kotlin
-description: "Production Kotlin 2 engineering covering structured concurrency, cooperative cancellation preservation, sealed typed error hierarchies, and backpressured `Flow` streaming pipelines."
+description: "Production Kotlin 2 engineering covering structured concurrency, cooperative cancellation preservation, sealed typed error hierarchies, and backpressured `Flow` streaming pipelines (run `node .agents/skills/kotlin/scripts/check-kotlin.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Multiplatform & JVM Languages"

@@ -1,6 +1,6 @@
 ---
 name: godot
-description: "Production Godot 4.3 engineering using strictly typed GDScript 2, decoupled signal architecture, deterministic `_physics_process` movement with coyote time and jump buffering, and clean scene composition."
+description: "Production Godot 4.3 engineering using strictly typed GDScript 2, decoupled signal architecture, deterministic `_physics_process` movement with coyote time and jump buffering, and clean scene composition (run `node .agents/skills/godot/scripts/check-godot.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Open-Source Game Engines"

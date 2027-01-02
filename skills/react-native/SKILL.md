@@ -1,6 +1,6 @@
 ---
 name: react-native
-description: "Production React Native engineering for Fabric and Hermes covering UI-thread Reanimated worklets, FlashList cell recycling, JSI TurboModule boundaries, and zero-jank 120Hz scrolling."
+description: "Production React Native engineering for Fabric and Hermes covering UI-thread Reanimated worklets, FlashList cell recycling, JSI TurboModule boundaries, and zero-jank 120Hz scrolling (run `node .agents/skills/react-native/scripts/check-react-native.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Cross-Platform Mobile"

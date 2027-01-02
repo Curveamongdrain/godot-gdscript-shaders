@@ -1,6 +1,6 @@
 ---
 name: android
-description: "Production Android engineering using Jetpack Compose, lifecycle-aware `StateFlow` collection, `SavedStateHandle` process-death restoration, and skippable immutable UI state modeling."
+description: "Production Android engineering using Jetpack Compose, lifecycle-aware `StateFlow` collection, `SavedStateHandle` process-death restoration, and skippable immutable UI state modeling (run `node .agents/skills/android/scripts/check-android.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Android Native Platform"
