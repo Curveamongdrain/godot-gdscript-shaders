@@ -120,27 +120,27 @@ class CatalogScreen extends ConsumerWidget {
 
 ## Flutter Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing Flutter modules, use the bundled read-only workspace inspector to inspect `pubspec.yaml`, `analysis_options.yaml`, `pubspec.lock`, target `*.dart` files, and Flutter architectural gates (`autoDisposeAsyncNotifierWithOnDispose`, `customScrollViewAndSliverListBuilder`, `deterministicValueKeyAndAsyncValueGuard`, `noShrinkWrapTrueNestedListViewInFlutterHygiene`) before modifying files:
+When implementing, refactoring, or auditing Flutter modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `pubspec.yaml`, `analysis_options.yaml`, `pubspec.lock`, target `*.dart` files, and Flutter architectural gates (`autoDisposeAsyncNotifierWithOnDispose`, `customScrollViewAndSliverListBuilder`, `deterministicValueKeyAndAsyncValueGuard`, `noShrinkWrapTrueNestedListViewInFlutterHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/flutter/scripts/check-flutter.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/flutter` or `.claude/skills/flutter`, run the corresponding `scripts/check-flutter.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/flutter`, `.claude/skills/flutter`, `.windsurf/skills/flutter`, or `skills/flutter`, replace `.agents/skills/flutter` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`flutterPubspecAndAnalyzerReady`, `targetFilesFound`, `autoDisposeAsyncNotifierWithOnDispose`, `customScrollViewAndSliverListBuilder`, `deterministicValueKeyAndAsyncValueGuard`, `noShrinkWrapTrueNestedListViewInFlutterHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`flutterPubspecAndAnalyzerReady`, `targetFilesFound`, `autoDisposeAsyncNotifierWithOnDispose`, `customScrollViewAndSliverListBuilder`, `deterministicValueKeyAndAsyncValueGuard`, `noShrinkWrapTrueNestedListViewInFlutterHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `flutterPubspecAndAnalyzerReady`, `targetFilesFound`, `autoDisposeAsyncNotifierWithOnDispose`, `customScrollViewAndSliverListBuilder`, `deterministicValueKeyAndAsyncValueGuard`, or `noShrinkWrapTrueNestedListViewInFlutterHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved Flutter manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Review `pubspec.yaml` Flutter/Riverpod constraints, widget tree ownership, and scrolling container hierarchy before authoring screens. Run `node .agents/skills/flutter/scripts/check-flutter.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/flutter/scripts/check-flutter.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Review `pubspec.yaml` Flutter/Riverpod constraints, widget tree ownership, and scrolling container hierarchy before authoring screens.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/flutter/scripts/check-flutter.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/flutter/scripts/check-flutter.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 

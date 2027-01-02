@@ -118,27 +118,27 @@ const styles = StyleSheet.create({
 
 ## React Native Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing React Native modules, use the bundled read-only workspace inspector to inspect `package.json`, `tsconfig.json`, `metro.config.js`, target `*.tsx, *.ts` files, and React Native architectural gates (`reanimatedWorkletScrollAndHeaderStyle`, `flashListVirtualizationPropsAndMemoRow`, `safeAreaViewEdgesAndStyleSheet`, `noScrollViewMapForLargeFeedInRnHygiene`) before modifying files:
+When implementing, refactoring, or auditing React Native modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `package.json`, `tsconfig.json`, `metro.config.js`, target `*.tsx, *.ts` files, and React Native architectural gates (`reanimatedWorkletScrollAndHeaderStyle`, `flashListVirtualizationPropsAndMemoRow`, `safeAreaViewEdgesAndStyleSheet`, `noScrollViewMapForLargeFeedInRnHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/react-native/scripts/check-react-native.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/react-native` or `.claude/skills/react-native`, run the corresponding `scripts/check-react-native.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/react-native`, `.claude/skills/react-native`, `.windsurf/skills/react-native`, or `skills/react-native`, replace `.agents/skills/react-native` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`reactNativePackagesReady`, `targetFilesFound`, `reanimatedWorkletScrollAndHeaderStyle`, `flashListVirtualizationPropsAndMemoRow`, `safeAreaViewEdgesAndStyleSheet`, `noScrollViewMapForLargeFeedInRnHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`reactNativePackagesReady`, `targetFilesFound`, `reanimatedWorkletScrollAndHeaderStyle`, `flashListVirtualizationPropsAndMemoRow`, `safeAreaViewEdgesAndStyleSheet`, `noScrollViewMapForLargeFeedInRnHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `reactNativePackagesReady`, `targetFilesFound`, `reanimatedWorkletScrollAndHeaderStyle`, `flashListVirtualizationPropsAndMemoRow`, `safeAreaViewEdgesAndStyleSheet`, or `noScrollViewMapForLargeFeedInRnHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved React Native manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Audit `package.json`, Hermes/Fabric Gradle and Podfile flags, and list rendering hot paths before refactoring React Native screens. Run `node .agents/skills/react-native/scripts/check-react-native.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/react-native/scripts/check-react-native.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Audit `package.json`, Hermes/Fabric Gradle and Podfile flags, and list rendering hot paths before refactoring React Native screens.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/react-native/scripts/check-react-native.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/react-native/scripts/check-react-native.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 

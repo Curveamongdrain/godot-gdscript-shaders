@@ -102,27 +102,27 @@ func _physics_process(delta: float) -> void:
 
 ## Godot Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing Godot modules, use the bundled read-only workspace inspector to inspect `project.godot`, `export_presets.cfg`, target `*.gd` files, and Godot architectural gates (`typedClassSignalsAndExportRanges`, `coyoteAndJumpBufferPhysicsTick`, `normalizedInputVectorAndMoveAndSlide`, `noGetParentUpwardCouplingInGodotHygiene`) before modifying files:
+When implementing, refactoring, or auditing Godot modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `project.godot`, `export_presets.cfg`, target `*.gd` files, and Godot architectural gates (`typedClassSignalsAndExportRanges`, `coyoteAndJumpBufferPhysicsTick`, `normalizedInputVectorAndMoveAndSlide`, `noGetParentUpwardCouplingInGodotHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/godot/scripts/check-godot.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/godot` or `.claude/skills/godot`, run the corresponding `scripts/check-godot.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/godot`, `.claude/skills/godot`, `.windsurf/skills/godot`, or `skills/godot`, replace `.agents/skills/godot` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`godot4ProjectConfigReady`, `targetFilesFound`, `typedClassSignalsAndExportRanges`, `coyoteAndJumpBufferPhysicsTick`, `normalizedInputVectorAndMoveAndSlide`, `noGetParentUpwardCouplingInGodotHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`godot4ProjectConfigReady`, `targetFilesFound`, `typedClassSignalsAndExportRanges`, `coyoteAndJumpBufferPhysicsTick`, `normalizedInputVectorAndMoveAndSlide`, `noGetParentUpwardCouplingInGodotHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `godot4ProjectConfigReady`, `targetFilesFound`, `typedClassSignalsAndExportRanges`, `coyoteAndJumpBufferPhysicsTick`, `normalizedInputVectorAndMoveAndSlide`, or `noGetParentUpwardCouplingInGodotHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved Godot manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Verify `project.godot` InputMap action names, physics tick rate, and GDScript strict warning settings before editing actor scripts. Run `node .agents/skills/godot/scripts/check-godot.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/godot/scripts/check-godot.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Verify `project.godot` InputMap action names, physics tick rate, and GDScript strict warning settings before editing actor scripts.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/godot/scripts/check-godot.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/godot/scripts/check-godot.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 
