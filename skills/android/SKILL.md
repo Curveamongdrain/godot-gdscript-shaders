@@ -4,7 +4,7 @@ description: "Production Android engineering using Jetpack Compose, lifecycle-aw
 license: MIT
 metadata:
   category: "Android Native Platform"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Android

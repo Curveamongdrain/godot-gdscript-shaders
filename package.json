@@ -1,13 +1,13 @@
 {
   "name": "@curveamongdrain/godot-gdscript-shaders",
-  "version": "2.4.0",
+  "version": "2.4.1",
   "private": true,
   "type": "module",
+  "license": "MIT",
   "description": "Production AI coding agent skills and workspace verification rules (godot, game-dev, shaders, cpp, animation).",
   "scripts": {
-    "postinstall": "node skills/godot/scripts/check-godot.mjs --json",
-    "prepare": "node skills/godot/scripts/check-godot.mjs --json",
     "check": "node skills/godot/scripts/check-godot.mjs --json",
+    "check:strict": "node skills/godot/scripts/check-godot.mjs --strict",
     "test": "node skills/godot/scripts/check-godot.mjs --json"
   }
 }

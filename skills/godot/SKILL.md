@@ -4,7 +4,7 @@ description: "Production Godot 4.3 engineering using strictly typed GDScript 2, 
 license: MIT
 metadata:
   category: "Open-Source Game Engines"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Godot

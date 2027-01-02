@@ -4,7 +4,7 @@ description: "Production Unity C# engineering covering zero-allocation `Update`/
 license: MIT
 metadata:
   category: "Real-Time 3D Game Engines"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Unity

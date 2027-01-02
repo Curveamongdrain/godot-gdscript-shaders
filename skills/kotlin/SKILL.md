@@ -4,7 +4,7 @@ description: "Production Kotlin 2 engineering covering structured concurrency, c
 license: MIT
 metadata:
   category: "Multiplatform & JVM Languages"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Kotlin

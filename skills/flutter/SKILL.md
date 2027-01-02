@@ -4,7 +4,7 @@ description: "Production Flutter 3 engineering covering Riverpod `AsyncNotifier`
 license: MIT
 metadata:
   category: "Cross-Platform Mobile UI"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Flutter
