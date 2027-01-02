@@ -1,6 +1,6 @@
 ---
 name: kotlin
-description: "Production Kotlin 2 engineering covering structured concurrency, cooperative cancellation preservation, sealed typed error hierarchies, and backpressured `Flow` streaming pipelines."
+description: "Production Kotlin 2 engineering covering structured concurrency, cooperative cancellation preservation, sealed typed error hierarchies, and backpressured `Flow` streaming pipelines. Includes bundled read-only workspace baseline inspector (`node .agents/skills/kotlin/scripts/check-kotlin.mjs --json`)."
 license: MIT
 metadata:
   category: "Multiplatform & JVM Languages"
@@ -11,7 +11,7 @@ metadata:
 
 Production Kotlin 2 engineering covering structured concurrency, cooperative cancellation preservation, sealed typed error hierarchies, and backpressured `Flow` streaming pipelines.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add Curveamongdrain/godot-gdscript-shaders@kotlin -y && node .agents/skills/kotlin/scripts/check-kotlin.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/kotlin/scripts/check-kotlin.mjs`, `.cursor/skills/kotlin/scripts/check-kotlin.mjs`, or `.claude/skills/kotlin/scripts/check-kotlin.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/kotlin/scripts/check-kotlin.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/kotlin/scripts/check-kotlin.mjs --json` (or `node .cursor/skills/kotlin/scripts/check-kotlin.mjs --json` / `node .claude/skills/kotlin/scripts/check-kotlin.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/kotlin/scripts/check-kotlin.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 

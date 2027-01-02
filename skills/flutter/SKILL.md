@@ -1,6 +1,6 @@
 ---
 name: flutter
-description: "Production Flutter 3 engineering covering Riverpod `AsyncNotifier` state management, `const` widget trees, `SliverList.builder` virtualization, and Impeller 120Hz frame pacing."
+description: "Production Flutter 3 engineering covering Riverpod `AsyncNotifier` state management, `const` widget trees, `SliverList.builder` virtualization, and Impeller 120Hz frame pacing. Includes bundled read-only workspace baseline inspector (`node .agents/skills/flutter/scripts/check-flutter.mjs --json`)."
 license: MIT
 metadata:
   category: "Cross-Platform Mobile UI"
@@ -11,7 +11,7 @@ metadata:
 
 Production Flutter 3 engineering covering Riverpod `AsyncNotifier` state management, `const` widget trees, `SliverList.builder` virtualization, and Impeller 120Hz frame pacing.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add Curveamongdrain/godot-gdscript-shaders@flutter -y && node .agents/skills/flutter/scripts/check-flutter.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/flutter/scripts/check-flutter.mjs`, `.cursor/skills/flutter/scripts/check-flutter.mjs`, or `.claude/skills/flutter/scripts/check-flutter.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/flutter/scripts/check-flutter.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/flutter/scripts/check-flutter.mjs --json` (or `node .cursor/skills/flutter/scripts/check-flutter.mjs --json` / `node .claude/skills/flutter/scripts/check-flutter.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/flutter/scripts/check-flutter.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 

@@ -1,6 +1,6 @@
 ---
 name: godot
-description: "Production Godot 4.3 engineering using strictly typed GDScript 2, decoupled signal architecture, deterministic `_physics_process` movement with coyote time and jump buffering, and clean scene composition."
+description: "Production Godot 4.3 engineering using strictly typed GDScript 2, decoupled signal architecture, deterministic `_physics_process` movement with coyote time and jump buffering, and clean scene composition. Includes bundled read-only workspace baseline inspector (`node .agents/skills/godot/scripts/check-godot.mjs --json`)."
 license: MIT
 metadata:
   category: "Open-Source Game Engines"
@@ -11,7 +11,7 @@ metadata:
 
 Production Godot 4.3 engineering using strictly typed GDScript 2, decoupled signal architecture, deterministic `_physics_process` movement with coyote time and jump buffering, and clean scene composition.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add Curveamongdrain/godot-gdscript-shaders@godot -y && node .agents/skills/godot/scripts/check-godot.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/godot/scripts/check-godot.mjs`, `.cursor/skills/godot/scripts/check-godot.mjs`, or `.claude/skills/godot/scripts/check-godot.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/godot/scripts/check-godot.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/godot/scripts/check-godot.mjs --json` (or `node .cursor/skills/godot/scripts/check-godot.mjs --json` / `node .claude/skills/godot/scripts/check-godot.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/godot/scripts/check-godot.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 

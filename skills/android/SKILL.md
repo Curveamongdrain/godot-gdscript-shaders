@@ -1,6 +1,6 @@
 ---
 name: android
-description: "Production Android engineering using Jetpack Compose, lifecycle-aware `StateFlow` collection, `SavedStateHandle` process-death restoration, and skippable immutable UI state modeling."
+description: "Production Android engineering using Jetpack Compose, lifecycle-aware `StateFlow` collection, `SavedStateHandle` process-death restoration, and skippable immutable UI state modeling. Includes bundled read-only workspace baseline inspector (`node .agents/skills/android/scripts/check-android.mjs --json`)."
 license: MIT
 metadata:
   category: "Android Native Platform"
@@ -11,7 +11,7 @@ metadata:
 
 Production Android engineering using Jetpack Compose, lifecycle-aware `StateFlow` collection, `SavedStateHandle` process-death restoration, and skippable immutable UI state modeling.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add Curveamongdrain/godot-gdscript-shaders@android -y && node .agents/skills/android/scripts/check-android.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/android/scripts/check-android.mjs`, `.cursor/skills/android/scripts/check-android.mjs`, or `.claude/skills/android/scripts/check-android.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/android/scripts/check-android.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/android/scripts/check-android.mjs --json` (or `node .cursor/skills/android/scripts/check-android.mjs --json` / `node .claude/skills/android/scripts/check-android.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/android/scripts/check-android.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 
